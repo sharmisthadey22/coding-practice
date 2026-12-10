@@ -26,5 +26,5 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Run JavaScript sum program
-        run: python "JavaScript(sum)/sum.js"
+      - name: Run Python sum program
+        run: python "Python (sum)/sum.py"
