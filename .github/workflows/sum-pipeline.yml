@@ -21,10 +21,10 @@ jobs:
       - name: Run JavaScript sum program
         run: node "JavaScript (sum)/sum.js"
 
-      - name: Setup Python.
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
 
-      - name: Run Python sum program
-        run: python "Python (sum)/sum.py"
+      - name: Run JavaScript sum program
+        run: python "JavaScript(sum)/sum.js"
