@@ -22,6 +22,14 @@ jobs:
         with:
           python-version: "3.13"
       - name: Run all JavaScript files
-        run: find . -type f -name ".js" -not -path "./node_modules/" | sort | xargs -r -n1 node
+        run: |
+          find . -type f -name ".js" -not -path "./node_modules/" | sort | while IFS= read -r file; do
+            echo "Running $file"
+            node "$file"
+          done
       - name: Run all Python files
-        run: find . -type f -name "*.py" | sort | xargs -r -n1 python3
+        run: |
+          find . -type f -name "*.py" | sort | while IFS= read -r file; do
+            echo "Running $file"
+            python3 "$file"
+          done
