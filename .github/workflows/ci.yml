@@ -1,0 +1,27 @@
+name: All Checks
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run all JavaScript files
+        run: find . -type f -name ".js" -not -path "./node_modules/" | sort | xargs -r -n1 node
+      - name: Run all Python files
+        run: find . -type f -name "*.py" | sort | xargs -r -n1 python3
